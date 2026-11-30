@@ -63,20 +63,18 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-line bg-bg/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 md:h-[74px] max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        {/* 브랜드 로고 (v1 세리프 워드마크 복원) */}
+        {/* 공식 브랜드 로고 */}
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
-          className="inline-flex min-h-[48px] items-center gap-2.5 text-ink hover:opacity-75 transition-opacity shrink-0"
+          className="inline-flex min-h-[48px] items-center hover:opacity-80 transition-opacity shrink-0"
           aria-label="찰나 홈으로 이동"
         >
-          <span className="font-editorial-en text-[22px] sm:text-[24px] font-medium tracking-[0.14em] leading-none">
-            CHALNA
-          </span>
-          <span className="h-3.5 w-[1px] bg-line" aria-hidden="true" />
-          <span className="font-editorial-kr text-[15.5px] leading-none text-muted">
-            찰나
-          </span>
+          <img
+            src="/images/logo/chalna-logo.png"
+            alt="찰나 CHALNA"
+            className="h-11 sm:h-12 w-auto object-contain"
+          />
         </Link>
 
         {/* 데스크톱 내비게이션 */}

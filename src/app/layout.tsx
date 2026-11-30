@@ -28,6 +28,10 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_INFO.brandKo}`,
   },
   description: SITE_INFO.description,
+  icons: {
+    icon: "/images/logo/chalna-logo-square.png",
+    apple: "/images/logo/chalna-logo-square.png",
+  },
 };
 
 export default function RootLayout({

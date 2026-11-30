@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { getProductBySlug, PRODUCTS } from "@/data/products";
+import { getProductBySlug, PRODUCTS, type StoryMedia } from "@/data/products";
 import { SITE_INFO } from "@/data/site";
 import { EditorialImage } from "@/components/ui/EditorialImage";
+
+function normalizeMedia(media?: StoryMedia | StoryMedia[]): StoryMedia[] {
+  if (!media) return [];
+  const list = Array.isArray(media) ? media : [media];
+  return list.filter((item) => Boolean(item?.src));
+}
 
 export function generateStaticParams() {
   return PRODUCTS.map((product) => ({ slug: product.slug }));
@@ -38,50 +44,36 @@ export default async function ProductStoryPage({
     notFound();
   }
 
-  const media = product.storyMedia?.src ? product.storyMedia : null;
+  const mediaItems = normalizeMedia(product.storyMedia);
 
   return (
     <div className="w-full bg-bg">
       <div className="mx-auto max-w-[980px] px-4 sm:px-6 lg:px-10 py-10 md:py-16 space-y-12">
-        {/* 상단 돌아가기 */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
-          <Link
-            href={`/products/${product.slug}`}
-            className="inline-flex min-h-[48px] items-center gap-2 text-[15.5px] ui-label font-medium text-muted hover:text-ink transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
-            <span>{product.name} 상세페이지로 돌아가기</span>
-          </Link>
+        {/* 상단 로고 + 돌아가기 */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              href="/"
+              aria-label="찰나 홈으로 이동"
+              className="inline-flex items-center hover:opacity-80 transition-opacity shrink-0"
+            >
+              <img
+                src="/images/logo/chalna-logo.png"
+                alt="찰나 CHALNA"
+                className="h-10 w-auto object-contain"
+              />
+            </Link>
+            <span className="h-5 w-[1px] bg-line hidden sm:inline-block" aria-hidden="true" />
+            <Link
+              href={`/products/${product.slug}`}
+              className="inline-flex min-h-[48px] items-center gap-2 text-[15.5px] ui-label font-medium text-muted hover:text-ink transition-colors"
+            >
+              <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
+              <span>{product.name} 상세페이지로 돌아가기</span>
+            </Link>
+          </div>
           <span className="text-[14.5px] text-muted">{product.categoryLabel}</span>
         </div>
-
-        {/* 조건부 스토리 미디어 슬롯 (storyMedia.src가 있을 때만 렌더링) */}
-        {media && (
-          <figure className="space-y-2.5">
-            <div className="w-full overflow-hidden border border-line bg-surface">
-              {media.type === "video" ? (
-                <video
-                  src={media.src}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  className="w-full h-auto block"
-                />
-              ) : (
-                <img
-                  src={media.src}
-                  alt={media.caption || `${product.name} 이야기 이미지`}
-                  className="w-full h-auto object-cover block"
-                />
-              )}
-            </div>
-            {media.caption && (
-              <figcaption className="text-[14px] text-muted">
-                {media.caption}
-              </figcaption>
-            )}
-          </figure>
-        )}
 
         {/* 이야기 헤더 & 연출 컷 */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
@@ -98,18 +90,64 @@ export default async function ProductStoryPage({
 
           <div className="md:col-span-7 space-y-5">
             <p className="text-[14.5px] font-medium text-accent ui-label">
-              {product.story.motifKeyword}
+              {product.name} · {product.story.motifKeyword}
             </p>
-            <h1 className="font-editorial-kr text-[27.5px] sm:text-[33px] font-bold leading-[1.38] tracking-[-0.02em] text-ink">
-              {product.story.headline}
+            <h1 className="font-editorial-kr text-[26px] sm:text-[31.5px] font-bold leading-[1.38] tracking-[-0.02em] text-ink border-l-2 border-accent pl-4">
+              &ldquo;{product.story.headline}&rdquo;
             </h1>
             <div className="space-y-4 text-[17.5px] leading-[1.78] tracking-[-0.01em] text-ink">
               {product.story.paragraphs.map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
             </div>
+            {product.story.closingQuote && (
+              <p className="pt-4 border-t border-line font-editorial-kr text-[18.5px] text-ink">
+                {product.story.closingQuote}
+              </p>
+            )}
           </div>
         </div>
+
+        {/* 조건부 스토리 일러스트 (storyMedia) */}
+        {mediaItems.length > 0 && (
+          <section className="border-t border-line pt-10 space-y-6">
+            <h2 className="font-editorial-kr text-[21.5px] font-bold text-ink">
+              이야기 장면
+            </h2>
+            <div
+              className={`grid grid-cols-1 ${
+                mediaItems.length > 1 ? "md:grid-cols-2" : ""
+              } gap-6`}
+            >
+              {mediaItems.map((media, idx) => (
+                <figure key={`${media.src}-${idx}`} className="space-y-2.5">
+                  <div className="w-full overflow-hidden border border-line bg-surface">
+                    {media.type === "video" ? (
+                      <video
+                        src={media.src}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-auto object-contain block"
+                      />
+                    ) : (
+                      <img
+                        src={media.src}
+                        alt={media.caption || `${product.name} 이야기 일러스트 ${idx + 1}`}
+                        className="w-full h-auto object-contain block"
+                      />
+                    )}
+                  </div>
+                  {media.caption && (
+                    <figcaption className="text-[14px] leading-[1.6] text-muted">
+                      {media.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* 수록 문장 예시 */}
         {product.story.sampleQuotes && product.story.sampleQuotes.length > 0 && (

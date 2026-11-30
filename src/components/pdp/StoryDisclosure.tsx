@@ -3,12 +3,18 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, QrCode } from "lucide-react";
-import type { Product } from "@/data/products";
+import type { Product, StoryMedia } from "@/data/products";
 import { SITE_INFO } from "@/data/site";
+
+function normalizeMedia(media?: StoryMedia | StoryMedia[]): StoryMedia[] {
+  if (!media) return [];
+  const list = Array.isArray(media) ? media : [media];
+  return list.filter((item) => Boolean(item?.src));
+}
 
 export function StoryDisclosure({ product }: { product: Product }) {
   const [isOpen, setIsOpen] = useState(false);
-  const media = product.storyMedia?.src ? product.storyMedia : null;
+  const mediaItems = normalizeMedia(product.storyMedia);
 
   return (
     <section id="stage-5" className="scroll-mt-36">
@@ -34,48 +40,63 @@ export function StoryDisclosure({ product }: { product: Product }) {
             />
           </summary>
 
-          <div className="border-t border-line bg-bg px-5 sm:px-7 py-8 space-y-7">
-            {/* 조건부 스토리 미디어 슬롯 (storyMedia.src가 있을 때만 렌더링, 비어 있으면 아무것도 렌더링하지 않음) */}
-            {media && (
-              <figure className="max-w-[760px] space-y-2.5">
-                <div className="w-full overflow-hidden border border-line bg-surface">
-                  {media.type === "video" ? (
-                    <video
-                      src={media.src}
-                      controls
-                      playsInline
-                      preload="metadata"
-                      className="w-full h-auto block"
-                    />
-                  ) : (
-                    <img
-                      src={media.src}
-                      alt={media.caption || `${product.name} 이야기 이미지`}
-                      className="w-full h-auto object-cover block"
-                    />
-                  )}
-                </div>
-                {media.caption && (
-                  <figcaption className="text-[14px] text-muted">
-                    {media.caption}
-                  </figcaption>
-                )}
-              </figure>
-            )}
-
+          <div className="border-t border-line bg-bg px-5 sm:px-7 py-8 space-y-8">
+            {/* 스토리 본문 */}
             <div className="max-w-[68ch]">
               <p className="text-[14.5px] font-medium text-accent ui-label">
                 {product.story.motifKeyword}
               </p>
-              <h3 className="mt-2 font-editorial-kr text-[22px] sm:text-[25px] font-bold leading-[1.38] tracking-[-0.02em] text-ink">
-                {product.story.headline}
+              <h3 className="mt-2.5 font-editorial-kr text-[22px] sm:text-[25px] font-bold leading-[1.38] tracking-[-0.02em] text-ink border-l-2 border-accent pl-4">
+                &ldquo;{product.story.headline}&rdquo;
               </h3>
-              <div className="mt-5 space-y-4 text-[17px] sm:text-[17.5px] leading-[1.78] tracking-[-0.01em] text-ink">
+              <div className="mt-6 space-y-4 text-[17px] sm:text-[17.5px] leading-[1.78] tracking-[-0.01em] text-ink">
                 {product.story.paragraphs.map((paragraph, i) => (
                   <p key={i}>{paragraph}</p>
                 ))}
               </div>
+              {product.story.closingQuote && (
+                <p className="mt-6 pt-5 border-t border-line font-editorial-kr text-[18px] text-ink">
+                  {product.story.closingQuote}
+                </p>
+              )}
             </div>
+
+            {/* 조건부 스토리 미디어 슬롯 (storyMedia가 있을 때만 직각 프레임 반응형 렌더링) */}
+            {mediaItems.length > 0 && (
+              <div
+                className={`grid grid-cols-1 ${
+                  mediaItems.length > 1 ? "md:grid-cols-2" : ""
+                } gap-6 pt-2`}
+              >
+                {mediaItems.map((media, idx) => (
+                  <figure key={`${media.src}-${idx}`} className="space-y-2.5">
+                    <div className="w-full overflow-hidden border border-line bg-surface">
+                      {media.type === "video" ? (
+                        <video
+                          src={media.src}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="w-full h-auto object-contain block"
+                        />
+                      ) : (
+                        <img
+                          src={media.src}
+                          alt={media.caption || `${product.name} 이야기 일러스트 ${idx + 1}`}
+                          loading="lazy"
+                          className="w-full h-auto object-contain block"
+                        />
+                      )}
+                    </div>
+                    {media.caption && (
+                      <figcaption className="text-[14px] leading-[1.6] text-muted">
+                        {media.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                ))}
+              </div>
+            )}
 
             {product.story.sampleQuotes && product.story.sampleQuotes.length > 0 && (
               <div className="border-t border-line pt-6">

@@ -55,12 +55,19 @@ export function DemoCheckoutModal() {
       {checkoutModal && (
         <div className="flex flex-col bg-bg">
           <div className="flex items-center justify-between border-b border-line px-6 py-5">
-            <h2
-              id="demo-checkout-title"
-              className="font-editorial-kr text-[21.5px] font-bold text-ink"
-            >
-              주문 시연 안내
-            </h2>
+            <div className="flex items-center gap-3">
+              <img
+                src="/images/logo/chalna-logo.png"
+                alt="찰나 CHALNA"
+                className="h-9 w-auto object-contain shrink-0"
+              />
+              <h2
+                id="demo-checkout-title"
+                className="font-editorial-kr text-[21.5px] font-bold text-ink"
+              >
+                주문 시연 안내
+              </h2>
+            </div>
             <button
               type="button"
               onClick={closeCheckoutModal}

@@ -9,15 +9,18 @@ export function Footer() {
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10 py-14 md:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 pb-10 border-b border-line items-start">
           <div className="md:col-span-5">
-            <div className="flex items-baseline gap-2.5 text-ink">
-              <span className="font-editorial-en text-[24px] font-medium tracking-[0.14em] leading-none">
-                {SITE_INFO.brandEn}
-              </span>
-              <span className="font-editorial-kr text-[15.5px] text-muted">
-                {SITE_INFO.brandKo}({SITE_INFO.brandHanja})
-              </span>
-            </div>
-            <p className="mt-3 font-editorial-kr text-[18.5px] text-ink">
+            <Link
+              href="/"
+              className="inline-flex items-center hover:opacity-80 transition-opacity"
+              aria-label="찰나 홈으로 이동"
+            >
+              <img
+                src="/images/logo/chalna-logo.png"
+                alt="찰나 CHALNA"
+                className="h-14 sm:h-16 w-auto object-contain"
+              />
+            </Link>
+            <p className="mt-3.5 font-editorial-kr text-[18.5px] text-ink">
               {SITE_INFO.tagline}
             </p>
             <p className="mt-2.5 max-w-[42ch] text-[15.5px] leading-[1.72] text-muted">

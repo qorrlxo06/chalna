@@ -64,12 +64,19 @@ export function CartDrawer() {
     >
       {/* 헤더 */}
       <div className="flex items-center justify-between border-b border-line px-6 py-5 shrink-0">
-        <h2
-          id="cart-drawer-title"
-          className="font-editorial-kr text-[21.5px] font-bold text-ink"
-        >
-          장바구니 <span className="tabular-nums text-accent">({totalCount})</span>
-        </h2>
+        <div className="flex items-center gap-3">
+          <img
+            src="/images/logo/chalna-logo.png"
+            alt="찰나 CHALNA"
+            className="h-9 w-auto object-contain shrink-0"
+          />
+          <h2
+            id="cart-drawer-title"
+            className="font-editorial-kr text-[21.5px] font-bold text-ink"
+          >
+            장바구니 <span className="tabular-nums text-accent">({totalCount})</span>
+          </h2>
+        </div>
         <button
           type="button"
           onClick={closeCart}
