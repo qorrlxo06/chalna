@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AlertCircle, ArrowRight, Check, Minus, Plus, QrCode } from "lucide-react";
 import { formatKRW, PRODUCTS, type Product } from "@/data/products";
@@ -48,6 +48,17 @@ export function ProductDetailClient({ product }: { product: Product }) {
   );
   const [quantity, setQuantity] = useState<number>(1);
   const [stage4Tab, setStage4Tab] = useState<"selected" | "alt">("selected");
+  const [cartFeedback, setCartFeedback] = useState(false);
+  const [refillFeedback, setRefillFeedback] = useState(false);
+  const feedbackTimerRef = useRef<number | null>(null);
+  const refillTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (feedbackTimerRef.current) window.clearTimeout(feedbackTimerRef.current);
+      if (refillTimerRef.current) window.clearTimeout(refillTimerRef.current);
+    };
+  }, []);
 
   // 현재 선택된 옵션 객체들
   const selectedChoices = useMemo(() => {
@@ -113,6 +124,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
     imageSrc?: string
   ) => {
     setSelectedOptions((prev) => ({ ...prev, [groupId]: choiceId }));
+    setCartFeedback(false);
     if (imageSrc) {
       setActiveImageSrc(imageSrc);
     }
@@ -130,6 +142,9 @@ export function ProductDetailClient({ product }: { product: Product }) {
 
   const handleAddToCart = () => {
     addItem(buildCartPayload());
+    setCartFeedback(true);
+    if (feedbackTimerRef.current) window.clearTimeout(feedbackTimerRef.current);
+    feedbackTimerRef.current = window.setTimeout(() => setCartFeedback(false), 1600);
   };
 
   const handleDirectCheckout = () => {
@@ -149,6 +164,9 @@ export function ProductDetailClient({ product }: { product: Product }) {
     };
     if (action === "cart") {
       addItem(payload);
+      setRefillFeedback(true);
+      if (refillTimerRef.current) window.clearTimeout(refillTimerRef.current);
+      refillTimerRef.current = window.setTimeout(() => setRefillFeedback(false), 1600);
     } else {
       openDirectCheckout(payload);
     }
@@ -166,12 +184,15 @@ export function ProductDetailClient({ product }: { product: Product }) {
 
   return (
     <div className="w-full bg-bg">
-      {/* 상단 브레드크럼 */}
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10 pt-5 pb-3">
+      {/* 상단 브레드크럼 (터치 높이 36px 확보) */}
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10 pt-3 pb-2">
         <nav aria-label="현재 위치" className="text-[14.5px] text-muted">
-          <ol className="flex flex-wrap items-center gap-2">
+          <ol className="flex flex-wrap items-center gap-1.5">
             <li>
-              <Link href="/" className="hover:text-ink transition-colors">
+              <Link
+                href="/"
+                className="inline-flex min-h-[36px] items-center px-1 hover:text-ink chalna-transition"
+              >
                 홈
               </Link>
             </li>
@@ -179,13 +200,16 @@ export function ProductDetailClient({ product }: { product: Product }) {
             <li>
               <Link
                 href={`/products?category=${product.category}`}
-                className="hover:text-ink transition-colors"
+                className="inline-flex min-h-[36px] items-center px-1 hover:text-ink chalna-transition"
               >
                 {product.categoryLabel}
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li className="text-ink font-medium" aria-current="page">
+            <li
+              className="inline-flex min-h-[36px] items-center px-1 text-ink font-medium"
+              aria-current="page"
+            >
               {product.name}
             </li>
           </ol>
@@ -211,9 +235,13 @@ export function ProductDetailClient({ product }: { product: Product }) {
               </p>
             )}
 
-            {/* 썸네일 스트립 */}
+            {/* 썸네일 스트립 (5장 이하 단일 행, 초과 시 가로 스냅 스크롤 — 모바일 고아 썸네일 제거) */}
             <div
-              className="grid grid-cols-4 sm:grid-cols-5 gap-2 pt-1"
+              className={
+                galleryImages.length <= 5
+                  ? "grid grid-cols-5 gap-1.5 sm:gap-2 pt-1"
+                  : "flex gap-1.5 sm:gap-2 overflow-x-auto snap-x snap-mandatory no-scrollbar pt-1"
+              }
               role="group"
               aria-label="상품 이미지 선택"
             >
@@ -226,7 +254,9 @@ export function ProductDetailClient({ product }: { product: Product }) {
                     onClick={() => setActiveImageSrc(img.src)}
                     aria-label={`${product.name} 이미지 ${idx + 1} 보기`}
                     aria-pressed={isSelected}
-                    className={`relative aspect-square overflow-hidden border bg-bg transition-opacity cursor-pointer ${
+                    className={`relative aspect-square overflow-hidden border bg-bg chalna-transition cursor-pointer ${
+                      galleryImages.length > 5 ? "w-16 sm:w-20 shrink-0 snap-start" : ""
+                    } ${
                       isSelected
                         ? "border-accent opacity-100"
                         : "border-line opacity-65 hover:opacity-100"
@@ -315,7 +345,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                               handleSelectOption(group.id, choice.id, choice.imageSrc)
                             }
                             aria-pressed={isSelected}
-                            className={`min-h-[54px] w-full border px-4 py-3 text-left transition-colors cursor-pointer flex items-center justify-between gap-3 ${
+                            className={`min-h-[54px] w-full border px-4 py-3 text-left chalna-transition cursor-pointer flex items-center justify-between gap-3 ${
                               isSelected
                                 ? "border-accent bg-surface"
                                 : "border-line bg-bg hover:border-ink"
@@ -364,7 +394,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="inline-flex h-12 w-12 items-center justify-center text-ink hover:bg-surface cursor-pointer"
+                    className="inline-flex h-12 w-12 items-center justify-center text-ink hover:bg-surface chalna-transition cursor-pointer"
                     aria-label="수량 1 줄이기"
                   >
                     <Minus className="h-4 w-4" strokeWidth={1.5} />
@@ -375,7 +405,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.min(10, q + 1))}
-                    className="inline-flex h-12 w-12 items-center justify-center text-ink hover:bg-surface cursor-pointer"
+                    className="inline-flex h-12 w-12 items-center justify-center text-ink hover:bg-surface chalna-transition cursor-pointer"
                     aria-label="수량 1 늘리기"
                   >
                     <Plus className="h-4 w-4" strokeWidth={1.5} />
@@ -407,16 +437,24 @@ export function ProductDetailClient({ product }: { product: Product }) {
               <button
                 type="button"
                 onClick={handleDirectCheckout}
-                className="min-h-[52px] w-full bg-accent px-5 text-[16px] ui-label font-medium text-bg hover:bg-accent-hover transition-colors cursor-pointer"
+                className="min-h-[52px] w-full bg-accent px-5 text-[16px] ui-label font-medium text-bg hover:bg-accent-hover chalna-transition cursor-pointer"
               >
                 바로 구매하기
               </button>
               <button
                 type="button"
                 onClick={handleAddToCart}
-                className="min-h-[52px] w-full border border-ink bg-bg px-5 text-[16px] ui-label font-medium text-ink hover:bg-ink hover:text-bg transition-colors cursor-pointer"
+                aria-live="polite"
+                className="min-h-[52px] w-full border border-ink bg-bg px-5 text-[16px] ui-label font-medium text-ink hover:bg-ink hover:text-bg chalna-transition cursor-pointer inline-flex items-center justify-center gap-1.5"
               >
-                장바구니 담기
+                {cartFeedback ? (
+                  <>
+                    <Check className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                    <span>장바구니에 담겼습니다</span>
+                  </>
+                ) : (
+                  <span>장바구니 담기</span>
+                )}
               </button>
             </div>
           </div>
@@ -427,7 +465,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
       <StickySectionNav />
 
       {/* 본문 5단계: 핵심 특징 → 구성 → 이야기 → 사용 순서 → 사양·관리 */}
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10 py-14 md:py-20 space-y-16 md:space-y-24">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10 py-14 md:py-20 space-y-16 md:space-y-20">
         {/* STAGE 1: 핵심 특징 */}
         <section id="stage-1" className="scroll-mt-36">
           <div className="lookbook-asymmetric items-center">
@@ -475,7 +513,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
         {/* STAGE 2: 구성 & 사용 장면 */}
         <section
           id="stage-2"
-          className="scroll-mt-36 border-t border-line pt-14 md:pt-18 space-y-12"
+          className="scroll-mt-36 border-t border-line pt-14 md:pt-20 space-y-12"
         >
           <div className="lookbook-asymmetric-reverse items-center">
             <div className="space-y-4 order-2 lg:order-1">
@@ -563,13 +601,13 @@ export function ProductDetailClient({ product }: { product: Product }) {
           </div>
         </section>
 
-        {/* STAGE 3: 이야기 (상시 펼침) */}
+        {/* STAGE 3: 이야기 (RQ-023 기본 접힘) */}
         <StoryDisclosure product={product} />
 
-        {/* STAGE 4: 사용 순서 (공통 반복 타이머 제거 — 잠깐, 방석만 전용 /pause 연동 안내 제공) */}
+        {/* STAGE 4: 사용 순서 */}
         <section
           id="stage-4"
-          className="scroll-mt-36 border-t border-line pt-14 md:pt-18 space-y-8"
+          className="scroll-mt-36 border-t border-line pt-14 md:pt-20 space-y-8"
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
@@ -584,7 +622,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
             {isCushion && (
               <Link
                 href="/pause"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-accent px-5 text-[15.5px] ui-label font-medium text-bg hover:bg-accent-hover transition-colors shrink-0"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-accent px-5 text-[15.5px] ui-label font-medium text-bg hover:bg-accent-hover chalna-transition shrink-0"
               >
                 <span>잠깐, 호흡 타이머 열기</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
@@ -602,7 +640,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                 <p className="font-editorial-en text-[17px] font-medium text-accent tabular-nums">
                   {step.step}
                 </p>
-                <h3 className="font-editorial-kr text-[19.5px] font-bold text-ink">
+                <h3 className="font-editorial-kr text-[20px] font-bold text-ink">
                   {step.title}
                 </h3>
                 <p className="text-[15.5px] leading-[1.72] text-muted">
@@ -632,14 +670,14 @@ export function ProductDetailClient({ product }: { product: Product }) {
               <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
                 <Link
                   href="/pause"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-accent px-6 text-[15.5px] ui-label font-medium text-bg hover:bg-accent-hover transition-colors"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-accent px-6 text-[15.5px] ui-label font-medium text-bg hover:bg-accent-hover chalna-transition"
                 >
                   <span>잠깐, 호흡으로 이동</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                 </Link>
                 <Link
                   href="/story/petal-cushion"
-                  className="inline-flex min-h-[48px] items-center justify-center border border-ink bg-bg px-5 text-[15.5px] ui-label font-medium text-ink hover:bg-ink hover:text-bg transition-colors"
+                  className="inline-flex min-h-[48px] items-center justify-center border border-ink bg-bg px-5 text-[15.5px] ui-label font-medium text-ink hover:bg-ink hover:text-bg chalna-transition"
                 >
                   QR 이야기 페이지
                 </Link>
@@ -648,10 +686,10 @@ export function ProductDetailClient({ product }: { product: Product }) {
           )}
         </section>
 
-        {/* STAGE 5: 사양·관리 (현재 선택한 구성 실시간 연동 + 리필/묶음 탭 + 스펙 + 안전 + 교환·환불) */}
+        {/* STAGE 5: 사양·관리 */}
         <section
           id="stage-5"
-          className="scroll-mt-36 border-t border-line pt-14 md:pt-18 space-y-12"
+          className="scroll-mt-36 border-t border-line pt-14 md:pt-20 space-y-12"
         >
           <div className="space-y-5">
             <div>
@@ -675,7 +713,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                   role="tab"
                   aria-selected={stage4Tab === "selected"}
                   onClick={() => setStage4Tab("selected")}
-                  className={`min-h-[52px] px-4 text-[15.5px] sm:text-[16.5px] ui-label transition-colors cursor-pointer ${
+                  className={`min-h-[52px] px-4 text-[15.5px] sm:text-[16.5px] ui-label chalna-transition cursor-pointer ${
                     stage4Tab === "selected"
                       ? "bg-ink text-bg font-medium"
                       : "bg-surface text-muted hover:text-ink"
@@ -688,7 +726,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                   role="tab"
                   aria-selected={stage4Tab === "alt"}
                   onClick={() => setStage4Tab("alt")}
-                  className={`min-h-[52px] px-4 text-[15.5px] sm:text-[16.5px] ui-label border-l border-line transition-colors cursor-pointer ${
+                  className={`min-h-[52px] px-4 text-[15.5px] sm:text-[16.5px] ui-label border-l border-line chalna-transition cursor-pointer ${
                     stage4Tab === "alt"
                       ? "bg-accent text-bg font-medium"
                       : "bg-surface text-muted hover:text-ink"
@@ -789,11 +827,11 @@ export function ProductDetailClient({ product }: { product: Product }) {
                     <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[15.5px] border-t border-line pt-4">
                       <div>
                         <dt className="text-[13.5px] text-muted">리필 구성</dt>
-                        <dd className="text-ink mt-0.5">{product.refill.unit}</dd>
+                        <dd className="text-ink mt-0.5 tabular-nums">{product.refill.unit}</dd>
                       </div>
                       <div>
                         <dt className="text-[13.5px] text-muted">권장 교체 주기</dt>
-                        <dd className="text-ink mt-0.5">
+                        <dd className="text-ink mt-0.5 tabular-nums">
                           {product.refill.recommendedCycle}
                         </dd>
                       </div>
@@ -815,16 +853,24 @@ export function ProductDetailClient({ product }: { product: Product }) {
                           <button
                             type="button"
                             onClick={() => handleRefillAction("direct")}
-                            className="min-h-[48px] w-full bg-accent px-4 text-[15.5px] ui-label font-medium text-bg hover:bg-accent-hover transition-colors cursor-pointer"
+                            className="min-h-[48px] w-full bg-accent px-4 text-[15.5px] ui-label font-medium text-bg hover:bg-accent-hover chalna-transition cursor-pointer"
                           >
                             리필 구매하기
                           </button>
                           <button
                             type="button"
                             onClick={() => handleRefillAction("cart")}
-                            className="min-h-[48px] w-full border border-ink bg-bg px-4 text-[15.5px] ui-label font-medium text-ink hover:bg-ink hover:text-bg transition-colors cursor-pointer"
+                            aria-live="polite"
+                            className="min-h-[48px] w-full border border-ink bg-bg px-4 text-[15.5px] ui-label font-medium text-ink hover:bg-ink hover:text-bg chalna-transition cursor-pointer inline-flex items-center justify-center gap-1.5"
                           >
-                            리필 장바구니 담기
+                            {refillFeedback ? (
+                              <>
+                                <Check className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                                <span>장바구니에 담겼습니다</span>
+                              </>
+                            ) : (
+                              <span>리필 장바구니 담기</span>
+                            )}
                           </button>
                         </div>
                       </>
@@ -868,23 +914,23 @@ export function ProductDetailClient({ product }: { product: Product }) {
             </div>
           </div>
 
-          {/* 상세 스펙 표 (th/td 너비 비율 및 align-middle 수직 중앙 정렬 통일) */}
+          {/* 상세 스펙 표 (sm 미만 상하 스택형 / sm 이상 2열 수직 중앙 정렬 + tabular-nums) */}
           <div>
             <h3 className="font-editorial-kr text-[20px] font-bold text-ink mb-4">
               상품 상세 사양
             </h3>
-            <div className="overflow-x-auto border-t border-ink">
+            <div className="border-t border-ink">
               <table className="w-full border-collapse text-left text-[15.5px] sm:text-[16px]">
                 <tbody className="divide-y divide-line border-b border-line">
                   {product.specs.map((row) => (
-                    <tr key={row.label}>
+                    <tr key={row.label} className="block sm:table-row">
                       <th
                         scope="row"
-                        className="w-[34%] sm:w-[24%] bg-surface px-4 sm:px-5 py-4 font-medium text-ink align-middle"
+                        className="block w-full sm:table-cell sm:w-[24%] bg-surface px-4 sm:px-5 py-2.5 sm:py-4 font-medium text-ink sm:align-middle border-b sm:border-b-0 border-line/60"
                       >
                         {row.label}
                       </th>
-                      <td className="w-[66%] sm:w-[76%] px-4 sm:px-5 py-4 text-muted align-middle leading-[1.68]">
+                      <td className="block w-full sm:table-cell sm:w-[76%] px-4 sm:px-5 py-3.5 sm:py-4 text-muted sm:align-middle leading-[1.68] tabular-nums">
                         {row.value}
                       </td>
                     </tr>
@@ -894,12 +940,12 @@ export function ProductDetailClient({ product }: { product: Product }) {
             </div>
           </div>
 
-          {/* 안전 주의사항 & 안전·표시·청약철회 안내 */}
+          {/* 안전 주의사항 & 안전·표시·청약철회 안내 (h3 20px 통일) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
             <div className="border border-line bg-surface p-6 space-y-4">
               <div className="flex items-center gap-2 text-ink">
                 <AlertCircle className="h-4 w-4 text-accent shrink-0" strokeWidth={1.5} />
-                <h3 className="font-editorial-kr text-[18.5px] font-bold">
+                <h3 className="font-editorial-kr text-[20px] font-bold">
                   사용 안전 및 주의사항
                 </h3>
               </div>
@@ -919,7 +965,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
 
             <div className="border border-line bg-bg p-6 flex flex-col justify-between gap-6">
               <div className="space-y-2.5">
-                <h3 className="font-editorial-kr text-[18.5px] font-bold text-ink">
+                <h3 className="font-editorial-kr text-[20px] font-bold text-ink">
                   안전·표시 안내
                 </h3>
                 <p className="text-[15.5px] leading-[1.7] text-muted">
@@ -928,7 +974,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
               </div>
 
               <div className="border-t border-line pt-5 space-y-2.5 text-[15.5px] leading-[1.7] text-muted">
-                <h3 className="font-editorial-kr text-[17.5px] font-bold text-ink">
+                <h3 className="font-editorial-kr text-[20px] font-bold text-ink">
                   청약철회 및 교환·환불 안내
                 </h3>
                 <p>
@@ -938,7 +984,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                 </p>
                 <Link
                   href="/policy/returns"
-                  className="inline-flex min-h-[44px] items-center text-[15.5px] ui-label font-medium text-accent underline underline-offset-4 hover:text-accent-hover"
+                  className="inline-flex min-h-[44px] items-center text-[15.5px] ui-label font-medium text-accent underline underline-offset-4 hover:text-accent-hover chalna-transition"
                 >
                   교환·환불 안내 자세히 보기
                 </Link>
@@ -948,14 +994,14 @@ export function ProductDetailClient({ product }: { product: Product }) {
         </section>
 
         {/* 함께 둘러보기 */}
-        <section className="border-t border-line pt-14 md:pt-18">
+        <section className="border-t border-line pt-14 md:pt-20">
           <div className="flex items-end justify-between gap-4 mb-8">
             <h2 className="font-editorial-kr text-[24px] sm:text-[28px] font-normal text-ink">
               다른 상품 둘러보기
             </h2>
             <Link
               href="/products"
-              className="inline-flex min-h-[48px] items-center text-[15.5px] ui-label font-medium text-accent underline underline-offset-4 hover:text-accent-hover shrink-0"
+              className="inline-flex min-h-[48px] items-center text-[15.5px] ui-label font-medium text-accent underline underline-offset-4 hover:text-accent-hover chalna-transition shrink-0"
             >
               전체 8종 보기
             </Link>

@@ -127,14 +127,14 @@ export function CartDrawer() {
                       <Link
                         href={`/products/${item.productSlug}`}
                         onClick={closeCart}
-                        className="text-[16.5px] font-medium text-ink hover:text-accent transition-colors leading-[1.4]"
+                        className="inline-block py-1 text-[16.5px] font-medium text-ink hover:text-accent chalna-transition leading-[1.4]"
                       >
                         {item.productName}
                       </Link>
                       <button
                         type="button"
                         onClick={() => removeItem(item.key)}
-                        className="inline-flex min-h-[40px] min-w-[40px] -mt-2 -mr-2 items-center justify-center text-muted hover:text-ink transition-colors cursor-pointer"
+                        className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] -mt-2 -mr-2 items-center justify-center text-muted hover:text-ink chalna-transition cursor-pointer shrink-0"
                         aria-label={`${item.productName} 삭제`}
                       >
                         <Trash2 className="h-4 w-4" strokeWidth={1.5} />
@@ -152,18 +152,18 @@ export function CartDrawer() {
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.key, item.quantity - 1)}
-                          className="inline-flex h-10 w-10 items-center justify-center text-ink hover:bg-surface cursor-pointer"
+                          className="inline-flex h-11 w-11 items-center justify-center text-ink hover:bg-surface chalna-transition cursor-pointer"
                           aria-label="수량 줄이기"
                         >
                           <Minus className="h-3.5 w-3.5" strokeWidth={1.5} />
                         </button>
-                        <span className="w-9 text-center text-[15.5px] text-ink tabular-nums">
+                        <span className="w-10 text-center text-[15.5px] text-ink tabular-nums">
                           {item.quantity}
                         </span>
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.key, item.quantity + 1)}
-                          className="inline-flex h-10 w-10 items-center justify-center text-ink hover:bg-surface cursor-pointer"
+                          className="inline-flex h-11 w-11 items-center justify-center text-ink hover:bg-surface chalna-transition cursor-pointer"
                           aria-label="수량 늘리기"
                         >
                           <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Check } from "lucide-react";
 import { formatKRW, type Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 
@@ -24,6 +25,14 @@ export function DiffuserRefillPicker({
 
   const [selectedTypeId, setSelectedTypeId] = useState<string | null>(null);
   const [selectedScentId, setSelectedScentId] = useState<string | null>(null);
+  const [addedFeedback, setAddedFeedback] = useState(false);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const selectedType = types.find((t) => t.id === selectedTypeId) ?? null;
   const selectedScent = scents.find((s) => s.id === selectedScentId) ?? null;
@@ -53,6 +62,15 @@ export function DiffuserRefillPicker({
     };
   };
 
+  const handleAddRefill = () => {
+    const payload = buildPayload();
+    if (!payload) return;
+    addItem(payload);
+    setAddedFeedback(true);
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setAddedFeedback(false), 1600);
+  };
+
   return (
     <div className={compact ? "space-y-4" : "space-y-5"}>
       {/* 디퓨저 타입 필수 선택 */}
@@ -71,9 +89,12 @@ export function DiffuserRefillPicker({
               <button
                 key={t.id}
                 type="button"
-                onClick={() => setSelectedTypeId(t.id)}
+                onClick={() => {
+                  setSelectedTypeId(t.id);
+                  setAddedFeedback(false);
+                }}
                 aria-pressed={active}
-                className={`min-h-[52px] border px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
+                className={`min-h-[52px] border px-3.5 py-2.5 text-left chalna-transition cursor-pointer ${
                   active
                     ? "border-accent bg-surface text-ink"
                     : "border-line bg-bg text-ink hover:border-ink"
@@ -85,7 +106,7 @@ export function DiffuserRefillPicker({
                     {formatKRW(t.price)}
                   </span>
                 </div>
-                <p className="mt-0.5 text-[13.5px] leading-[1.45] text-muted">
+                <p className="mt-0.5 text-[13.5px] leading-[1.45] text-muted tabular-nums">
                   {t.spec}
                 </p>
               </button>
@@ -110,9 +131,12 @@ export function DiffuserRefillPicker({
               <button
                 key={s.id}
                 type="button"
-                onClick={() => setSelectedScentId(s.id)}
+                onClick={() => {
+                  setSelectedScentId(s.id);
+                  setAddedFeedback(false);
+                }}
                 aria-pressed={active}
-                className={`min-h-[48px] border px-3.5 py-2.5 text-left transition-colors cursor-pointer flex items-center justify-between gap-3 ${
+                className={`min-h-[48px] border px-3.5 py-2.5 text-left chalna-transition cursor-pointer flex items-center justify-between gap-3 ${
                   active
                     ? "border-accent bg-surface text-ink"
                     : "border-line bg-bg text-ink hover:border-ink"
@@ -130,7 +154,7 @@ export function DiffuserRefillPicker({
 
       {/* 선택 상태 안내 */}
       <p
-        className={`text-[14.5px] leading-[1.55] ${
+        className={`text-[14.5px] leading-[1.55] tabular-nums ${
           isReady ? "text-accent font-medium" : "text-muted"
         }`}
         role="status"
@@ -147,7 +171,7 @@ export function DiffuserRefillPicker({
             const payload = buildPayload();
             if (payload) openDirectCheckout(payload);
           }}
-          className={`min-h-[48px] px-3 text-[15.5px] ui-label font-medium transition-colors ${
+          className={`min-h-[48px] px-3 text-[15.5px] ui-label font-medium chalna-transition ${
             isReady
               ? "bg-accent text-bg hover:bg-accent-hover cursor-pointer"
               : "bg-line text-muted cursor-not-allowed"
@@ -158,17 +182,21 @@ export function DiffuserRefillPicker({
         <button
           type="button"
           disabled={!isReady}
-          onClick={() => {
-            const payload = buildPayload();
-            if (payload) addItem(payload);
-          }}
-          className={`min-h-[48px] border px-3 text-[15.5px] ui-label font-medium transition-colors ${
+          onClick={handleAddRefill}
+          className={`min-h-[48px] border px-3 text-[15.5px] ui-label font-medium chalna-transition inline-flex items-center justify-center gap-1.5 ${
             isReady
               ? "border-ink bg-bg text-ink hover:bg-ink hover:text-bg cursor-pointer"
               : "border-line bg-surface text-muted cursor-not-allowed"
           }`}
         >
-          장바구니 담기
+          {addedFeedback ? (
+            <>
+              <Check className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+              <span>장바구니에 담겼습니다</span>
+            </>
+          ) : (
+            <span>장바구니 담기</span>
+          )}
         </button>
       </div>
     </div>

@@ -57,7 +57,7 @@ export function ProductCard({
               )}
             </div>
 
-            <p className="mt-2.5 text-[15.5px] leading-[1.68] text-muted">
+            <p className="mt-2.5 text-[15.5px] leading-[1.68] text-muted md:min-h-[3.36em]">
               {product.oneLiner}
             </p>
           </div>

@@ -55,12 +55,12 @@ export default async function ProductStoryPage({
             <Link
               href="/"
               aria-label="찰나 홈으로 이동"
-              className="inline-flex items-center hover:opacity-80 transition-opacity shrink-0"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center px-1 hover:opacity-80 chalna-transition shrink-0"
             >
               <img
                 src="/images/logo/chalna-logo.png"
                 alt="찰나 CHALNA"
-                className="h-10 w-auto object-contain"
+                className="h-12 md:h-[52px] w-auto object-contain"
               />
             </Link>
             <span className="h-5 w-[1px] bg-line hidden sm:inline-block" aria-hidden="true" />

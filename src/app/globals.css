@@ -1,5 +1,5 @@
 /* Hallmark · v2.0.0 · custom · genre: editorial · surface: absolute · posture: restrained · nav: topbar · footer: multi-column · hero: split · signature: calm-ritual-commerce */
-/* Hallmark · critique · Restored Gowun Batang + Cormorant Garamond + Pretendard brand typography, +1pt global scale, and strict row/column alignment. */
+/* Hallmark · critique · Restored Gowun Batang + Cormorant Garamond + Pretendard brand typography, +1pt global scale, lining-nums, text-wrap pretty, unified motion tokens, and strict row/column alignment. */
 /* Hallmark · waive 7b · pure white canvas · User specification explicitly mandates #FFFFFF base background for neutral product color fidelity across all eight goods. */
 @import "tailwindcss";
 
@@ -30,6 +30,13 @@
   --backdrop-modal: rgba(38, 41, 38, 0.42);
   --backdrop-drawer: rgba(38, 41, 38, 0.36);
   --font-body: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+
+  /* 공통 모션 토큰 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-breath: cubic-bezier(0.37, 0, 0.63, 1);
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
 }
 
 /* 직각 조형 시스템 (border-radius: 0 전역 보장, 불필요한 그림자 제거) */
@@ -68,6 +75,15 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* 한국어 문단 끝줄 고아 어절 방지 (점진적 향상) */
+p,
+li,
+dd,
+td,
+figcaption {
+  text-wrap: pretty;
+}
+
 h1,
 h2 {
   color: var(--ink);
@@ -94,7 +110,7 @@ a:active {
   opacity: 0.88;
 }
 
-/* 브랜드 세리프 타이포그래피 유틸리티 (v1 컨셉 서체 복원) */
+/* 브랜드 세리프 타이포그래피 유틸리티 */
 .font-editorial-en {
   font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
 }
@@ -106,14 +122,22 @@ a:active {
   word-break: keep-all;
 }
 
+/* 영문 세리프 구식 숫자 방지(lining-nums) 및 등폭 정렬(tabular-nums) */
 .tabular-nums {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   letter-spacing: -0.01em;
 }
 
 .ui-label {
   line-height: 1;
   letter-spacing: 0.01em;
+}
+
+/* 공통 컨트롤 전환 감도 통일 */
+.chalna-transition {
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-out);
 }
 
 /* 비대칭 2단 그리드 (이미지 트랙 minmax 보장) */
@@ -145,22 +169,11 @@ a:active {
 
 /* 상품 카드 호버 절제된 이미지 확대 */
 .editorial-card-img {
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.65s var(--ease-reveal);
 }
 
 .group:hover .editorial-card-img {
   transform: scale(1.03);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .editorial-card-img,
-  .group:hover .editorial-card-img {
-    transition: none;
-    transform: none;
-  }
 }
 
 /* Native <dialog> 모달 및 드로어 — modern-web-guidance 준수 (100vw 미사용) */
@@ -211,6 +224,63 @@ dialog.chalna-drawer::backdrop {
   background: var(--backdrop-drawer);
   overflow: hidden;
   overscroll-behavior: contain;
+}
+
+/* @starting-style 기반 절제된 다이얼로그/드로어 진입 모션 */
+@media (prefers-reduced-motion: no-preference) {
+  dialog.chalna-dialog[open] {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+
+  @starting-style {
+    dialog.chalna-dialog[open] {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  dialog.chalna-drawer[open] {
+    opacity: 1;
+    transform: translateX(0);
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+
+  @starting-style {
+    dialog.chalna-drawer[open] {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+  }
+}
+
+/* Native <details> 접힌 이야기 영역 (RQ-023) */
+details.chalna-story > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.chalna-story > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .editorial-card-img,
+  .group:hover .editorial-card-img {
+    transition: none;
+    transform: none;
+  }
+  .chalna-transition {
+    transition-duration: 0.01ms;
+  }
 }
 
 /* 포커스 링 접근성 (즉시 표시) */

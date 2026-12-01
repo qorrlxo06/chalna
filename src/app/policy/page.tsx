@@ -46,7 +46,7 @@ export default function PolicyPage() {
 
   return (
     <div className="w-full bg-bg">
-      <div className="mx-auto max-w-[980px] px-4 sm:px-6 lg:px-10 py-12 md:py-18 space-y-14">
+      <div className="mx-auto max-w-[980px] px-4 sm:px-6 lg:px-10 py-14 md:py-20 space-y-16 md:space-y-20">
         <header className="border-b border-line pb-7 space-y-3">
           <h1 className="font-editorial-kr text-[29.5px] sm:text-[33.5px] font-normal text-ink">
             이용 안내 · 교환·환불 · 법적 고지
@@ -64,49 +64,49 @@ export default function PolicyPage() {
             </h2>
             <Link
               href="/policy/returns"
-              className="text-[15.5px] ui-label font-medium text-accent underline underline-offset-4 hover:text-accent-hover"
+              className="inline-flex min-h-[44px] items-center text-[15.5px] ui-label font-medium text-accent underline underline-offset-4 hover:text-accent-hover chalna-transition"
             >
               교환·환불 전용 페이지 보기
             </Link>
           </div>
 
-          <div className="overflow-x-auto border-t border-ink">
+          <div className="border-t border-ink">
             <table className="w-full border-collapse text-left text-[15.5px] sm:text-[16px]">
               <tbody className="divide-y divide-line border-b border-line">
-                <tr>
-                  <th className="w-[30%] bg-surface px-5 py-4 font-medium text-ink align-middle">
+                <tr className="block sm:table-row">
+                  <th className="block w-full sm:table-cell sm:w-[30%] bg-surface px-4 sm:px-5 py-2.5 sm:py-4 font-medium text-ink sm:align-middle border-b sm:border-b-0 border-line/60">
                     청약철회 기간
                   </th>
-                  <td className="w-[70%] px-5 py-4 text-muted align-middle leading-[1.7]">
+                  <td className="block w-full sm:table-cell sm:w-[70%] px-4 sm:px-5 py-3.5 sm:py-4 text-muted sm:align-middle leading-[1.7] tabular-nums">
                     재화를 공급받은 날로부터 <strong className="text-ink font-medium">7일 이내</strong> 단순 변심에 의한
                     청약철회 및 교환·반품 신청이 가능합니다. 표시·광고 내용과 다르거나
                     계약 내용과 다르게 이행된 경우에는 수령일로부터 3개월 이내(그 사실을
                     안 날로부터 30일 이내) 신청할 수 있습니다.
                   </td>
                 </tr>
-                <tr>
-                  <th className="bg-surface px-5 py-4 font-medium text-ink align-middle">
+                <tr className="block sm:table-row">
+                  <th className="block w-full sm:table-cell bg-surface px-4 sm:px-5 py-2.5 sm:py-4 font-medium text-ink sm:align-middle border-b sm:border-b-0 border-line/60">
                     교환·환불 절차
                   </th>
-                  <td className="px-5 py-4 text-muted align-middle leading-[1.7]">
+                  <td className="block w-full sm:table-cell px-4 sm:px-5 py-3.5 sm:py-4 text-muted sm:align-middle leading-[1.7] tabular-nums">
                     1) 고객센터 접수 → 2) 반품 수거 및 상품 검수(파손·사용 여부 확인) →
                     3) 반품 도착 확인 후 영업일 기준 3일 이내 환불 또는 교환품 발송.
                   </td>
                 </tr>
-                <tr>
-                  <th className="bg-surface px-5 py-4 font-medium text-ink align-middle">
+                <tr className="block sm:table-row">
+                  <th className="block w-full sm:table-cell bg-surface px-4 sm:px-5 py-2.5 sm:py-4 font-medium text-ink sm:align-middle border-b sm:border-b-0 border-line/60">
                     반품 배송비 기준
                   </th>
-                  <td className="px-5 py-4 text-muted align-middle leading-[1.7]">
+                  <td className="block w-full sm:table-cell px-4 sm:px-5 py-3.5 sm:py-4 text-muted sm:align-middle leading-[1.7]">
                     단순 변심에 의한 반품·교환 시 왕복 배송비는 구매자 부담이며, 상품 불량·오배송
                     등 판매자 귀책 사유 시 전액 판매자 부담입니다.
                   </td>
                 </tr>
-                <tr>
-                  <th className="bg-surface px-5 py-4 font-medium text-ink align-middle">
+                <tr className="block sm:table-row">
+                  <th className="block w-full sm:table-cell bg-surface px-4 sm:px-5 py-2.5 sm:py-4 font-medium text-ink sm:align-middle border-b sm:border-b-0 border-line/60">
                     청약철회 제한 사유
                   </th>
-                  <td className="px-5 py-4 text-muted align-middle leading-[1.7]">
+                  <td className="block w-full sm:table-cell px-4 sm:px-5 py-3.5 sm:py-4 text-muted sm:align-middle leading-[1.7]">
                     소비자 귀책으로 상품이 멸실·훼손된 경우, 티백·디퓨저 향액 등 밀봉 포장을
                     개봉해 재판매가 곤란한 소모품, 사용 또는 일부 소비로 가치가 현저히 감소한
                     경우는 교환·환불이 제한될 수 있습니다.
@@ -183,7 +183,7 @@ export default function PolicyPage() {
         <div className="pt-2">
           <Link
             href="/products"
-            className="inline-flex min-h-[52px] items-center justify-center border border-ink px-7 text-[15.5px] ui-label font-medium text-ink hover:bg-ink hover:text-bg transition-colors"
+            className="inline-flex min-h-[52px] items-center justify-center border border-ink px-7 text-[15.5px] ui-label font-medium text-ink hover:bg-ink hover:text-bg chalna-transition"
           >
             상품 목록으로 돌아가기
           </Link>

@@ -244,7 +244,7 @@ export function RitualTimer({
 
             <div className="h-2 w-full bg-surface border border-line overflow-hidden">
               <div
-                className="h-full w-full bg-accent origin-left transition-transform duration-700"
+                className="h-full w-full bg-accent origin-left transition-transform duration-700 ease-[cubic-bezier(0.37,0,0.63,1)] motion-reduce:transition-none"
                 style={{
                   transform: `scaleX(${running ? breath.ratio : 0})`,
                 }}
@@ -262,7 +262,7 @@ export function RitualTimer({
             </div>
             <div className="h-[3px] w-full bg-line overflow-hidden">
               <div
-                className="h-full w-full bg-ink origin-left transition-transform duration-500"
+                className="h-full w-full bg-ink origin-left transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
                 style={{ transform: `scaleX(${progressRatio})` }}
               />
             </div>

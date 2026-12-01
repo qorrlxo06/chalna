@@ -67,13 +67,13 @@ export function Header() {
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
-          className="inline-flex min-h-[48px] items-center hover:opacity-80 transition-opacity shrink-0"
+          className="inline-flex min-h-[48px] min-w-[44px] items-center px-1 hover:opacity-80 chalna-transition shrink-0"
           aria-label="찰나 홈으로 이동"
         >
           <img
             src="/images/logo/chalna-logo.png"
             alt="찰나 CHALNA"
-            className="h-11 sm:h-12 w-auto object-contain"
+            className="h-12 md:h-[52px] w-auto object-contain"
           />
         </Link>
 
