@@ -426,7 +426,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
       {/* 스티키 섹션 내비게이션 */}
       <StickySectionNav />
 
-      {/* 본문 5단계: 핵심 특징 → 구성 → 사용 순서 → 사양·관리 → 이야기 */}
+      {/* 본문 5단계: 핵심 특징 → 구성 → 이야기 → 사용 순서 → 사양·관리 */}
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10 py-14 md:py-20 space-y-16 md:space-y-24">
         {/* STAGE 1: 핵심 특징 */}
         <section id="stage-1" className="scroll-mt-36">
@@ -563,9 +563,12 @@ export function ProductDetailClient({ product }: { product: Product }) {
           </div>
         </section>
 
-        {/* STAGE 3: 사용 순서 (공통 반복 타이머 제거 — 잠깐, 방석만 전용 /pause 연동 안내 제공) */}
+        {/* STAGE 3: 이야기 (상시 펼침) */}
+        <StoryDisclosure product={product} />
+
+        {/* STAGE 4: 사용 순서 (공통 반복 타이머 제거 — 잠깐, 방석만 전용 /pause 연동 안내 제공) */}
         <section
-          id="stage-3"
+          id="stage-4"
           className="scroll-mt-36 border-t border-line pt-14 md:pt-18 space-y-8"
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -645,9 +648,9 @@ export function ProductDetailClient({ product }: { product: Product }) {
           )}
         </section>
 
-        {/* STAGE 4: 사양·관리 (현재 선택한 구성 실시간 연동 + 리필/묶음 탭 + 스펙 + 안전 + 교환·환불) */}
+        {/* STAGE 5: 사양·관리 (현재 선택한 구성 실시간 연동 + 리필/묶음 탭 + 스펙 + 안전 + 교환·환불) */}
         <section
-          id="stage-4"
+          id="stage-5"
           className="scroll-mt-36 border-t border-line pt-14 md:pt-18 space-y-12"
         >
           <div className="space-y-5">
@@ -943,9 +946,6 @@ export function ProductDetailClient({ product }: { product: Product }) {
             </div>
           </div>
         </section>
-
-        {/* STAGE 5: 기본 접힘 이야기 영역 */}
-        <StoryDisclosure product={product} />
 
         {/* 함께 둘러보기 */}
         <section className="border-t border-line pt-14 md:pt-18">

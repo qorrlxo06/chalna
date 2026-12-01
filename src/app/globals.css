@@ -213,16 +213,6 @@ dialog.chalna-drawer::backdrop {
   overscroll-behavior: contain;
 }
 
-/* Native <details> 접힌 이야기 영역 */
-details.chalna-story > summary {
-  list-style: none;
-  cursor: pointer;
-}
-
-details.chalna-story > summary::-webkit-details-marker {
-  display: none;
-}
-
 /* 포커스 링 접근성 (즉시 표시) */
 :focus-visible {
   outline: 2px solid var(--accent);

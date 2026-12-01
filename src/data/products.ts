@@ -164,7 +164,7 @@ export const PRODUCTS: Product[] = [
     category: "night",
     categoryLabel: "머무는 밤",
     oneLiner: "반투명 꽃잎 갓 사이로 따뜻한 빛이 퍼지는 USB-C 탁상 조명.",
-    basePrice: 36000,
+    basePrice: 49000,
     unitLabel: "1개 기준",
     detailHeadline: "반투명 PC 꽃잎 갓과 세라믹 연잎 받침 조명",
     coreDescription:
@@ -289,7 +289,7 @@ export const PRODUCTS: Product[] = [
       available: false,
       giftOrBundleTabLabel: "선물 패키지 구성",
       giftOrBundleTitle: "연꽃 무드등 선물 패키지",
-      giftOrBundlePrice: 40000,
+      giftOrBundlePrice: 53000,
       giftOrBundleSummary:
         "선물용 패브릭 파우치와 메시지 카드를 함께 구성해 바로 건넬 수 있습니다.",
       giftOrBundleIncluded: [
@@ -1511,7 +1511,7 @@ export const PRODUCTS: Product[] = [
     category: "unload",
     categoryLabel: "덜어내는 기록",
     oneLiner: "손으로 꾹 눌렀다 놓으면 천천히 돌아오는 저반발 데스크 소품.",
-    basePrice: 12000,
+    basePrice: 5000,
     unitLabel: "1개 기준",
     detailHeadline: "꾹 눌렀다 놓으면 천천히 돌아오는 데스크 소품",
     coreDescription:
@@ -1617,7 +1617,7 @@ export const PRODUCTS: Product[] = [
       available: false,
       giftOrBundleTabLabel: "2개 선물 구성",
       giftOrBundleTitle: "코끼리 말랑이 2개 선물 구성",
-      giftOrBundlePrice: 22500,
+      giftOrBundlePrice: 15500,
       giftOrBundleSummary:
         "시험이나 면접을 앞둔 친구·동료에게 가볍게 건네기 좋은 2개 묶음 구성입니다. (단품 2개 대비 1,500원 할인)",
       giftOrBundleIncluded: [

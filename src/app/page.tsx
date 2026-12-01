@@ -153,7 +153,7 @@ export default function HomePage() {
                 >
                   <div>
                     <Link
-                      href={`/products/${item.slug}#stage-4`}
+                      href={`/products/${item.slug}#stage-5`}
                       className="text-[16.5px] font-medium text-ink hover:text-accent transition-colors"
                     >
                       {item.refill.refillName}

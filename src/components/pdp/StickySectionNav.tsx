@@ -10,9 +10,9 @@ export interface SectionItem {
 const DEFAULT_SECTIONS: SectionItem[] = [
   { id: "stage-1", label: "핵심 특징" },
   { id: "stage-2", label: "구성" },
-  { id: "stage-3", label: "사용 순서" },
-  { id: "stage-4", label: "사양·관리" },
-  { id: "stage-5", label: "이야기" },
+  { id: "stage-3", label: "이야기" },
+  { id: "stage-4", label: "사용 순서" },
+  { id: "stage-5", label: "사양·관리" },
 ];
 
 export function StickySectionNav({
