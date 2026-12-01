@@ -85,28 +85,28 @@ export default function PolicyPage() {
                   </td>
                 </tr>
                 <tr className="block sm:table-row">
-                  <th className="block w-full sm:table-cell bg-surface px-4 sm:px-5 py-2.5 sm:py-4 font-medium text-ink sm:align-middle border-b sm:border-b-0 border-line/60">
+                  <th className="block w-full sm:table-cell sm:w-[30%] bg-surface px-4 sm:px-5 py-2.5 sm:py-4 font-medium text-ink sm:align-middle border-b sm:border-b-0 border-line/60">
                     교환·환불 절차
                   </th>
-                  <td className="block w-full sm:table-cell px-4 sm:px-5 py-3.5 sm:py-4 text-muted sm:align-middle leading-[1.7] tabular-nums">
+                  <td className="block w-full sm:table-cell sm:w-[70%] px-4 sm:px-5 py-3.5 sm:py-4 text-muted sm:align-middle leading-[1.7] tabular-nums">
                     1) 고객센터 접수 → 2) 반품 수거 및 상품 검수(파손·사용 여부 확인) →
                     3) 반품 도착 확인 후 영업일 기준 3일 이내 환불 또는 교환품 발송.
                   </td>
                 </tr>
                 <tr className="block sm:table-row">
-                  <th className="block w-full sm:table-cell bg-surface px-4 sm:px-5 py-2.5 sm:py-4 font-medium text-ink sm:align-middle border-b sm:border-b-0 border-line/60">
+                  <th className="block w-full sm:table-cell sm:w-[30%] bg-surface px-4 sm:px-5 py-2.5 sm:py-4 font-medium text-ink sm:align-middle border-b sm:border-b-0 border-line/60">
                     반품 배송비 기준
                   </th>
-                  <td className="block w-full sm:table-cell px-4 sm:px-5 py-3.5 sm:py-4 text-muted sm:align-middle leading-[1.7]">
+                  <td className="block w-full sm:table-cell sm:w-[70%] px-4 sm:px-5 py-3.5 sm:py-4 text-muted sm:align-middle leading-[1.7]">
                     단순 변심에 의한 반품·교환 시 왕복 배송비는 구매자 부담이며, 상품 불량·오배송
                     등 판매자 귀책 사유 시 전액 판매자 부담입니다.
                   </td>
                 </tr>
                 <tr className="block sm:table-row">
-                  <th className="block w-full sm:table-cell bg-surface px-4 sm:px-5 py-2.5 sm:py-4 font-medium text-ink sm:align-middle border-b sm:border-b-0 border-line/60">
+                  <th className="block w-full sm:table-cell sm:w-[30%] bg-surface px-4 sm:px-5 py-2.5 sm:py-4 font-medium text-ink sm:align-middle border-b sm:border-b-0 border-line/60">
                     청약철회 제한 사유
                   </th>
-                  <td className="block w-full sm:table-cell px-4 sm:px-5 py-3.5 sm:py-4 text-muted sm:align-middle leading-[1.7]">
+                  <td className="block w-full sm:table-cell sm:w-[70%] px-4 sm:px-5 py-3.5 sm:py-4 text-muted sm:align-middle leading-[1.7]">
                     소비자 귀책으로 상품이 멸실·훼손된 경우, 티백·디퓨저 향액 등 밀봉 포장을
                     개봉해 재판매가 곤란한 소모품, 사용 또는 일부 소비로 가치가 현저히 감소한
                     경우는 교환·환불이 제한될 수 있습니다.
