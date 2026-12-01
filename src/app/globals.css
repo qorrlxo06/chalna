@@ -2,6 +2,7 @@
 /* Hallmark · critique · Restored Gowun Batang + Cormorant Garamond + Pretendard brand typography, +1pt global scale, lining-nums, text-wrap pretty, unified motion tokens, and strict row/column alignment. */
 /* Hallmark · waive 7b · pure white canvas · User specification explicitly mandates #FFFFFF base background for neutral product color fidelity across all eight goods. */
 @import "tailwindcss";
+@source "../";
 
 @theme inline {
   --color-bg: #FFFFFF;
